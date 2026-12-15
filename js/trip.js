@@ -110,6 +110,7 @@ function renderOverview(body, state, trip) {
       ${cover ? h`<div class="hero"><img class="ph" data-enc="${esc(cover.full)}" alt="${esc(cover.caption || '')}"><div class="ht"><b>${esc(trip.sub || trip.title)}</b><span>${fmtRange(trip.start, trip.end)} · ${trip.nights}泊</span></div></div>` : ''}
       <div class="ovtop"><div><div class="nowrow"><b>${cover ? esc(trip.title) : esc(trip.sub || trip.title)}</b></div>
       <div class="nowsub">${fmtRange(trip.start, trip.end)} · ${days.length}日間 · ${trip.nights}泊${trip.area ? ' · ' + esc(trip.area) : ''}${(M.photos || []).length ? ` · 写真${M.photos.length}枚` : ''}${trip.summary ? '<br>' + esc(trip.summary) : ''}</div></div></div>
+      ${trip.link ? h`<div class="links ovlink"><a class="btn" href="${esc(trip.link.url)}" target="_blank" rel="noopener">${esc(trip.link.label || '開く')}<small>LINK</small></a></div>` : ''}
       <div class="ovdays">
         ${days.map((d, i) => h`<button class="ovday" data-go="day/${i + 1}" style="--i:${i}">
           <div class="ovhd"><span class="dt${d.date === t0 ? ' today' : ''}"><b>${fmtMD(d.date)}</b><small>${WDE[parseDate(d.date).getDay()]}</small></span><span class="tt"><b>${esc(d.title || `DAY ${i + 1}`)}</b>${d.lead ? h`<div class="s">${esc(d.lead)}</div>` : ''}</span></div>
